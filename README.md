@@ -1,2 +1,2 @@
 # Python_ETLSystem_BenedictoXVILibrary
-An ETL prototype for administrative task.
+ETL system for the automation and standardization of data for the Benedict XVI Library.
