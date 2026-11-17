@@ -4,7 +4,7 @@ Responsabilidad: descubrir hojas, detectar encabezados, leer como texto,
 mapear nombres de columnas y añadir trazabilidad estructural.
 """
 from io import BytesIO
-from pathlib import Path
+
 import openpyxl
 import pandas as pd
 
@@ -25,7 +25,7 @@ class ExcelReader:
 
     def read(self, source, file_name=None):
         if file_name is None and isinstance(source, str):
-            file_name = Path(source).name
+            file_name = source.split("/")[-1]
 
         if file_name is None:
             raise ValueError("file_name es obligatorio para fuentes en memoria.")

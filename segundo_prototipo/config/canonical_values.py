@@ -17,9 +17,7 @@ SEDE_CANONICA = {
     "PALMIRA": "Palmira",
     "Palmira": "Palmira",
     "BOGOTA": "Bogotá",
-    "BOGOTÁ": "Bogotá",
     "Bogotá": "Bogotá",
-    "Bogota": "Bogotá",
     "CLINICA": "Clínica",
     "Clínica": "Clínica",
     "VIRTUAL": "Virtual",
@@ -31,21 +29,11 @@ SEDE_CANONICA = {
 # Excepciones conocidas para Escuela.
 # Se ampliará con valores reales validados contra los datos de la biblioteca.
 ESCUELA_CANONICA = {
-    "ADMINISTRACION": "Administración",
     "ADMINISTRACIÓN": "Administración",
-
-    "Ciencias Estratégicas-pal": "Ciencias Estratégicas-Pal",
-
-    "Derecho Ciencias Politicas-Med": "Derecho Ciencias Políticas-Med",
-
-    "Ingenieria Palmira-pal": "Ingeniería Palmira-Pal",
-
-    "Ingenieria-Med": "Ingeniería-Med",
-
-    "Escuela de ciencias sociales": "Escuela de Ciencias Sociales",
+    "ADMINISTRACION": "Administración",
 }
 
-TEXTUAL_NULLS = {"none", "n/a", "na", "null", "-", "", "nan"}
+TEXTUAL_NULLS = {"none", "n/a", "na", "null", "-", ""}
 
 MONTHS_ES = {
     "enero": 1,
