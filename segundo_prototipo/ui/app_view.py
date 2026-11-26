@@ -12,7 +12,7 @@ from ui.views.quarantine import render_quarantine
 
 
 def render_app():
-    st.set_page_config(page_title="ETL Biblioteca UPB", page_icon="📚", layout="wide", initial_sidebar_state="expanded")
+    st.set_page_config(page_title="ETL Biblioteca UPB", page_icon="📖", layout="wide", initial_sidebar_state="expanded")
     apply_theme()
     st.session_state.setdefault("authenticated", False)
     st.session_state.setdefault("active_view", "Load File / Execute Pipeline")

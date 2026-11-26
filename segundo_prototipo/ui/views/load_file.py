@@ -10,17 +10,37 @@ def render_load_file():
     st.markdown('<div class="eyebrow">ETL Workspace / Load</div>', unsafe_allow_html=True)
     st.markdown('<div class="page-title">Load File / Execute Pipeline</div>', unsafe_allow_html=True)
     st.markdown('<div class="page-subtitle">Carga el consolidado Excel, configura el año esperado y ejecuta el procesamiento.</div>', unsafe_allow_html=True)
+
     with st.container(border=True):
-        st.markdown("#### 01 · Source file")
-        uploaded = st.file_uploader("Selecciona el consolidado de uso (.xlsx)", type=["xlsx"], key="etl_file_upload", help="El archivo se procesa en el servidor de aplicación.")
+        st.markdown("## **· Seleccionar documento**")
+
+        # Color del botón para seleccionar el archivo
+        st.markdown("""
+            <style>
+                [data-testid="stFileUploader"] button {
+                    background-color: #912A2A;
+                    color: white;
+                }
+            </style>
+        """, unsafe_allow_html=True)
+
+        uploaded = st.file_uploader(
+            "Selecciona el consolidado de uso (.xlsx)",
+            type=["xlsx"],
+            key="etl_file_upload",
+            help="El archivo se procesa en el servidor de aplicación."
+        )
+
         if uploaded:
             st.success(f"Archivo listo: {uploaded.name} · {uploaded.size / 1024:,.1f} KB")
-        col1, col2 = st.columns([1, 1])
-        with col1:
-            expected_year = st.number_input("Año esperado", min_value=SETTINGS.min_year, max_value=SETTINGS.max_year, value=2025, step=1)
-        with col2:
-            st.markdown("#### 02 · Pipeline")
-            st.caption("Extract → Transform → Export. PostgreSQL aún no forma parte de esta entrega.")
+
+            expected_year = st.number_input(
+                "Año esperado",
+                min_value=SETTINGS.min_year,
+                max_value=SETTINGS.max_year,
+                value=2025,
+                step=1
+            ) 
         if st.button("▶  EJECUTAR PIPELINE", type="primary", use_container_width=True, disabled=uploaded is None):
             started = datetime.now()
             with st.status("Procesando archivo…", expanded=True) as status:
@@ -44,4 +64,4 @@ def render_load_file():
             st.session_state["active_view"] = "Data Results"
             st.success("Ejecución registrada en el historial de esta sesión.")
             st.rerun()
-    st.info("La barra lateral solo permite navegar. La ejecución se inicia exclusivamente desde esta vista.")
+##    st.info("La barra lateral solo permite navegar. La ejecución se inicia exclusivamente desde esta vista.")

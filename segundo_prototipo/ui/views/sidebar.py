@@ -13,11 +13,11 @@ VIEWS = [
 
 def render_sidebar():
     with st.sidebar:
-        render_shield(58)
+        """ render_shield(58)   """  """ ////////////////////   LOGO  /////////////////""" # References segundo_prototipo\ui\components\branding.py
         st.markdown("### ETL Biblioteca UPB")
-        st.caption("Workspace · Segundo prototipo")
+        """ st.caption("Workspace · Segundo prototipo") """
         st.divider()
-        active = st.session_state.get("active_view", VIEWS[0][0])
+        active = st.session_state.get("active_view", VIEWS[0][0])       ### almacena variables que permanecen disponibles durante la sesion del usuario 
         for view_id, icon, label in VIEWS:
             if st.button(f"{icon}   {label}", key=f"nav_{view_id}", use_container_width=True, type="primary" if active == view_id else "secondary"):
                 st.session_state["active_view"] = view_id
@@ -25,7 +25,7 @@ def render_sidebar():
         st.divider()
         user = st.session_state.get("current_user", {"username": "admin", "role": "Administrador"})
         st.markdown(f"**{user['username']}**")
-        st.caption(user["role"] + " · Demo")
+        """ st.caption(user["role"] + " · Demo") """
         if st.button("⇥  Cerrar sesión", use_container_width=True):
             st.session_state["authenticated"] = False
             st.session_state.pop("current_user", None)

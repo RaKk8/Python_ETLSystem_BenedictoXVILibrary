@@ -20,6 +20,26 @@ def render_topbar():
         st.markdown('<div class="upb-topbar"><strong>Universidad Pontificia Bolivariana</strong></div>', unsafe_allow_html=True)
 
 
+
 def render_shield(width=78):
     if SHIELD.exists():
-        st.image(str(SHIELD), width=width)
+        encoded = base64.b64encode(SHIELD.read_bytes()).decode("ascii")
+
+        st.markdown(
+            f"""
+            <div style="
+                width:100%;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                text-align:center;
+            ">
+                <img
+                    src="data:image/png;base64,{encoded}"
+                    width="{width}"
+                    style="display:block; margin:0 auto;"
+                />
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )

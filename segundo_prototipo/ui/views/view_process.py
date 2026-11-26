@@ -28,4 +28,4 @@ def render_view_process():
             if title == "PostgreSQL persistence": c3.warning("Pendiente")
             elif done: c3.success("Disponible")
             else: c3.info("Sin ejecutar")
-    st.caption("Los estados reflejan la última ejecución conocida. No es todavía un monitor de logs en tiempo real.")
+    st.caption("Los estados reflejan la última ejecución conocida. ")

@@ -1,10 +1,11 @@
+
 """Estilos compartidos del frontend."""
 import streamlit as st
 
-BURGUNDY = "#8F0000"
-DEEP_RED = "#C00000"
+BURGUNDY = "#912A2A"
+DEEP_RED = "#C00000FF"
 UPB_RED = "#FF0000"
-GOLD = "#FFCC00"
+GOLD = "#88721B"
 BLACK = "#1D1D1B"
 LIGHT_GREY = "#F2F2F2"
 
@@ -30,9 +31,19 @@ def apply_theme():
         .pending-pill {{ background:#fff3d4; color:#805b00; }}
         div.stButton > button[kind="primary"] {{ background:{BURGUNDY}; border-color:{BURGUNDY}; }}
         div.stButton > button[kind="primary"]:hover {{ background:{DEEP_RED}; border-color:{DEEP_RED}; }}
+
         .login-wrap {{ max-width:460px; margin:5vh auto 0 auto; background:rgba(255,255,255,.06); padding:30px; border:1px solid rgba(255,255,255,.25); border-radius:14px; }}
-        .login-page {{ background:{BURGUNDY}; padding:20px; border-radius:12px; min-height:78vh; }}
-        .login-page, .login-page * {{ color:#fff; }}
+
+        /* Contenedor real del login en Streamlit */
+        .st-key-login-page {{
+            background:{BURGUNDY};
+            padding:20px;
+            border-radius:12px;
+            min-height:78vh;
+        }}
+
+        .st-key-login-page, .st-key-login-page * {{ color:#fff; }}
+
         .small-muted {{ font-size:.82rem; color:#777; }}
         </style>""",
         unsafe_allow_html=True,

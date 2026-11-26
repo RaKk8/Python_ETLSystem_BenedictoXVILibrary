@@ -9,7 +9,7 @@ def render_execution_history():
     history = st.session_state.get("execution_history", [])
     if not history:
         st.info("No hay ejecuciones registradas en esta sesión.")
-        st.caption("La persistencia entre sesiones se incorporará cuando se implemente el almacenamiento.")
+        
         return
     total_clean = sum(sum(len(v["limpio"]) for v in r["result"].get("hojas", {}).values()) for r in history)
     total_quarantine = sum(sum(len(v["cuarentena"]) for v in r["result"].get("hojas", {}).values()) for r in history)
@@ -33,7 +33,7 @@ def render_execution_history():
         y.metric("Cuarentena", len(data["cuarentena"]))
         z.metric("Auditoría", len(data["auditoria"]))
         t1,t2,t3 = st.tabs(["Datos limpios", "Cuarentena", "Auditoría"])
-        with t1: st.dataframe(data["limpio"], use_container_width=True, hide_index=True)
-        with t2: st.dataframe(data["cuarentena"], use_container_width=True, hide_index=True)
-        with t3: st.dataframe(data["auditoria"], use_container_width=True, hide_index=True)
-    st.warning("Este historial vive en la memoria de la sesión de Streamlit; no sobrevive a reinicios ni reemplaza un historial persistente en PostgreSQL.")
+        with t1: st.dataframe(data["limpio"], use_container_width=True, hide_index=False)
+        with t2: st.dataframe(data["cuarentena"], use_container_width=True, hide_index=False)
+        with t3: st.dataframe(data["auditoria"], use_container_width=True, hide_index=False)
+    
