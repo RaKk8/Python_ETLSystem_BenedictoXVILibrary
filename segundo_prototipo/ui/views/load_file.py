@@ -17,6 +17,10 @@ def render_load_file():
         # Color del botón para seleccionar el archivo
         st.markdown("""
             <style>
+                [data-testid="stFileUploader"] [data-testid="stWidgetLabel"] p {
+                    color: #202020 !important;
+                }
+
                 [data-testid="stFileUploader"] button {
                     background-color: #912A2A;
                     color: white;

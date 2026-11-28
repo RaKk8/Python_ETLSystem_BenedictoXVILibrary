@@ -23,4 +23,4 @@ def render_quarantine():
     else:
         st.dataframe(frame, use_container_width=True, hide_index=True, height=420)
         st.download_button("Descargar registros en cuarentena (CSV)", to_csv_bytes(frame), f"cuarentena_{sheet.replace(' ', '_')}.csv", "text/csv")
-    st.warning("La corrección en pantalla y el reprocesamiento de registros no están implementados en esta entrega.")
+
